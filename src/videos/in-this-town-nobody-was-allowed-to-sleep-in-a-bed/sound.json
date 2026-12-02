@@ -1,114 +1,557 @@
 {
-  "film": "in-this-town-nobody-was-allowed-to-sleep-in-a-bed",
-  "README": "Sound sheet for In This Town, Nobody Was Allowed to Sleep in a Bed. Uses Topics/InThisTown/InThisTownMusic.aac and word-synced SFX.",
-  "music": {
-    "track": "Topics/InThisTown/InThisTownMusic.aac",
-    "gain": -16,
-    "sections": [
-      { "from": "1.bed", "mood": "town", "why": "Bright town premise and fenced bed hook." },
-      { "from": "2.dad", "mood": "playful", "why": "Tour gags: dad on wall, mum on hay, chicken on head." },
-      { "from": "3.burnt", "mood": "curious", "gain": -2, "why": "Burned house, red pillow, purple sparks, elder warning." },
-      { "from": "4.friend", "mood": "playful", "why": "Best friend carrying water bucket everywhere." },
-      { "from": "5.decide", "mood": "hope", "why": "Secretly crafting the red bed at night." },
-      { "from": "6.drag", "mood": "sneak", "gain": -2, "why": "Pushing the bed behind the burned house at dusk." },
-      { "from": "6.glow", "mood": "danger", "gain": 0, "why": "Bed swells white-hot, fire hisses, water splash." },
-      { "from": "7.point", "mood": "curious", "gain": -3, "why": "Climbing the hill to the edge of the grass." },
-      { "from": "8.void", "mood": "reveal", "gain": -1, "why": "The End void cutaway reveal and 4-item list." },
-      { "from": "9.roar", "mood": "danger", "gain": 1, "why": "Ender Dragon rises from the purple dark." }
-    ]
-  },
-  "beds": [
-    { "from": "1.bed", "to": "4.case", "bed": "village" },
-    { "from": "4.itch", "to": "5.laugh", "bed": "room" },
-    { "from": "6.drag", "to": "7.climb", "bed": "night" },
-    { "from": "7.edge", "to": "9.sub", "bed": "wind" }
-  ],
-  "sfx": [
-    { "at": "1.bed", "sfx": "pop", "gain": -6 },
-    { "at": "1.bed", "offset": 0.2, "sfx": "pop", "gain": -7 },
-    { "at": "1.bed", "offset": 0.4, "sfx": "pop", "gain": -7 },
-    { "at": "1.bed", "offset": 0.6, "sfx": "pop", "gain": -8 },
-    { "at": "1.square", "sfx": "whoosh", "gain": -8 },
-    { "at": "1.square", "word": "bed", "sfx": "place", "gain": -6 },
-    { "at": "1.panic", "sfx": "step_grass", "gain": -8 },
-    { "at": "1.panic", "word": "jumped", "sfx": "boing", "gain": -4 },
-    { "at": "1.panic", "word": "back", "sfx": "thud", "gain": -6 },
-    { "at": "1.nobody", "sfx": "blip", "gain": -8 },
-    { "at": "2.dad", "sfx": "thud", "gain": -8 },
-    { "at": "2.dad", "word": "wall", "sfx": "bonk", "gain": -6 },
-    { "at": "2.mum", "sfx": "rustle", "gain": -6 },
-    { "at": "2.mum", "word": "hay", "sfx": "rustle", "gain": -7 },
-    { "at": "2.trough", "sfx": "step_stone", "gain": -7 },
-    { "at": "2.trough", "word": "chicken", "sfx": "boing", "gain": -5 },
-    { "at": "2.trough", "word": "head", "sfx": "bonk", "gain": -6 },
-    { "at": "2.golem", "sfx": "stomp", "gain": -5 },
-    { "at": "2.golem", "word": "night", "sfx": "clank", "gain": -7 },
-    { "at": "2.life", "sfx": "creak", "gain": -8 },
-    { "at": "2.life", "word": "hurt", "sfx": "crack", "gain": -7 },
-    { "at": "3.burnt", "sfx": "whoosh_low", "gain": -6 },
-    { "at": "3.burnt", "word": "black", "sfx": "crackle", "gain": -8 },
-    { "at": "3.pillow", "sfx": "whoosh", "gain": -7 },
-    { "at": "3.pillow", "word": "pillow", "sfx": "rustle", "gain": -6 },
-    { "at": "3.dust", "sfx": "sparkle", "gain": -6 },
-    { "at": "3.dust", "word": "hill", "sfx": "gust", "gain": -7 },
-    { "at": "3.elder", "sfx": "step_stone", "gain": -8 },
-    { "at": "3.warn", "sfx": "sting", "gain": -6 },
-    { "at": "3.walk", "sfx": "step_stone", "gain": -7 },
-    { "at": "3.walk", "word": "door", "sfx": "thud", "gain": -4 },
-    { "at": "4.friend", "sfx": "pop", "gain": -6 },
-    { "at": "4.friend", "word": "bucket", "sfx": "clank", "gain": -5 },
-    { "at": "4.lunch", "sfx": "step_grass", "gain": -8 },
-    { "at": "4.lunch", "word": "well", "sfx": "clank", "gain": -7 },
-    { "at": "4.why", "sfx": "blip", "gain": -7 },
-    { "at": "4.case", "sfx": "whoosh", "gain": -8 },
-    { "at": "4.case", "word": "hill", "sfx": "sparkle", "gain": -7 },
-    { "at": "4.itch", "sfx": "creak", "gain": -7 },
-    { "at": "4.question", "sfx": "plink", "gain": -6 },
-    { "at": "5.decide", "sfx": "ding", "gain": -5 },
-    { "at": "5.wood", "sfx": "place", "gain": -5 },
-    { "at": "5.wood", "word": "wool", "sfx": "place", "gain": -5 },
-    { "at": "5.craft", "offset": 0.35, "sfx": "hit", "gain": -5 },
-    { "at": "5.craft", "offset": 0.95, "sfx": "hit", "gain": -5 },
-    { "at": "5.craft", "word": "door", "sfx": "place", "gain": -6 },
-    { "at": "5.hum", "word": "shook", "sfx": "heartbeat", "gain": -4 },
-    { "at": "5.hum", "offset": 0.65, "sfx": "crackle", "gain": -6 },
-    { "at": "5.spark", "sfx": "sparkle", "gain": -4 },
-    { "at": "5.spark", "word": "stung", "sfx": "zip", "gain": -5 },
-    { "at": "5.laugh", "sfx": "blip", "gain": -8 },
-    { "at": "6.drag", "sfx": "scrape", "gain": -6 },
-    { "at": "6.drag", "word": "house", "sfx": "step_grass", "gain": -7 },
-    { "at": "6.soft", "sfx": "chime", "gain": -7 },
-    { "at": "6.chase", "sfx": "step_grass", "gain": -6 },
-    { "at": "6.chase", "word": "bucket", "sfx": "clank", "gain": -5 },
-    { "at": "6.shout", "sfx": "whoosh", "gain": -5 },
-    { "at": "6.flop", "word": "flopped", "sfx": "thud", "gain": -4 },
-    { "at": "6.glow", "sfx": "riser", "gain": -3 },
-    { "at": "6.glow", "word": "hot", "sfx": "fire_whoosh", "gain": -3 },
-    { "at": "6.jump", "sfx": "whoosh", "gain": -4 },
-    { "at": "6.jump", "word": "hissed", "sfx": "crackle", "gain": -4 },
-    { "at": "6.splash", "word": "leaped", "sfx": "boing", "gain": -5 },
-    { "at": "6.splash", "word": "dumped", "sfx": "splash", "gain": -2 },
-    { "at": "6.steam", "sfx": "gust", "gain": -3 },
-    { "at": "6.steam", "word": "dark", "sfx": "power_down", "gain": -4 },
-    { "at": "7.shake", "sfx": "heartbeat", "gain": -6 },
-    { "at": "7.point", "sfx": "whoosh", "gain": -7 },
-    { "at": "7.climb", "sfx": "step_grass", "gain": -6 },
-    { "at": "7.climb", "word": "top", "sfx": "step_grass", "gain": -6 },
-    { "at": "7.edge", "sfx": "gust", "gain": -5 },
-    { "at": "8.delay", "sfx": "riser", "gain": -4 },
-    { "at": "8.void", "sfx": "sting", "gain": -3 },
-    { "at": "8.pillars", "sfx": "whoosh_low", "gain": -4 },
-    { "at": "8.slab", "sfx": "boom", "gain": -4 },
-    { "at": "8.list1", "sfx": "hit", "gain": -4 },
-    { "at": "8.list2", "sfx": "sparkle", "gain": -4 },
-    { "at": "8.list3", "sfx": "clank", "gain": -4 },
-    { "at": "8.list4", "sfx": "thud", "gain": -4 },
-    { "at": "8.reread", "sfx": "sting", "gain": -4 },
-    { "at": "9.roar", "sfx": "boom", "gain": -2 },
-    { "at": "9.dragon", "sfx": "riser", "gain": -3 },
-    { "at": "9.wings", "sfx": "whoosh_low", "gain": -3 },
-    { "at": "9.wings", "word": "ridge", "sfx": "gust", "gain": -3 },
-    { "at": "9.bucket", "word": "hands", "sfx": "clank", "gain": -4 },
-    { "at": "9.sub", "sfx": "ding", "gain": -5 }
+ "film": "in-this-town-nobody-was-allowed-to-sleep-in-a-bed",
+ "README": "Sound sheet for In This Town, Nobody Was Allowed to Sleep in a Bed. Uses Topics/InThisTown/InThisTownMusic.aac and word-synced SFX.",
+ "music": {
+  "track": "Topics/InThisTown/InThisTownMusic.aac",
+  "gain": -16,
+  "sections": [
+   {
+    "from": "1.bed",
+    "mood": "town",
+    "why": "Bright town premise and fenced bed hook."
+   },
+   {
+    "from": "2.dad",
+    "mood": "playful",
+    "why": "Tour gags: dad on wall, mum on hay, chicken on head."
+   },
+   {
+    "from": "3.burnt",
+    "mood": "curious",
+    "gain": -2,
+    "why": "Burned house, red pillow, purple sparks, elder warning."
+   },
+   {
+    "from": "4.friend",
+    "mood": "playful",
+    "why": "Best friend carrying water bucket everywhere."
+   },
+   {
+    "from": "5.decide",
+    "mood": "hope",
+    "why": "Secretly crafting the red bed at night."
+   },
+   {
+    "from": "6.drag",
+    "mood": "sneak",
+    "gain": -2,
+    "why": "Pushing the bed behind the burned house at dusk."
+   },
+   {
+    "from": "6.glow",
+    "mood": "dark",
+    "gain": 0,
+    "why": "Bed swells white-hot, fire hisses, water splash."
+   },
+   {
+    "from": "7.point",
+    "mood": "curious",
+    "gain": -3,
+    "why": "Climbing the hill to the edge of the grass."
+   },
+   {
+    "from": "8.void",
+    "mood": "wonder",
+    "gain": -1,
+    "why": "The End void cutaway reveal and 4-item list."
+   },
+   {
+    "from": "9.roar",
+    "mood": "dark",
+    "gain": 1,
+    "why": "Ender Dragon rises from the purple dark."
+   }
   ]
+ },
+ "beds": [
+  {
+   "from": "1.bed",
+   "to": "4.case",
+   "bed": "village"
+  },
+  {
+   "from": "4.itch",
+   "to": "5.laugh",
+   "bed": "room"
+  },
+  {
+   "from": "6.drag",
+   "to": "7.climb",
+   "bed": "night"
+  },
+  {
+   "from": "7.edge",
+   "to": "9.sub",
+   "bed": "wind"
+  }
+ ],
+ "sfx": [
+  {
+   "sfx": "pop",
+   "gain": -6,
+   "cue": "1.bed"
+  },
+  {
+   "offset": 0.2,
+   "sfx": "pop",
+   "gain": -7,
+   "cue": "1.bed"
+  },
+  {
+   "offset": 0.4,
+   "sfx": "pop",
+   "gain": -7,
+   "cue": "1.bed"
+  },
+  {
+   "offset": 0.6,
+   "sfx": "pop",
+   "gain": -8,
+   "cue": "1.bed"
+  },
+  {
+   "sfx": "whoosh",
+   "gain": -8,
+   "cue": "1.square"
+  },
+  {
+   "word": "bed",
+   "sfx": "place",
+   "gain": -6,
+   "cue": "1.square"
+  },
+  {
+   "sfx": "step_grass",
+   "gain": -8,
+   "cue": "1.panic"
+  },
+  {
+   "word": "jumped",
+   "sfx": "boing",
+   "gain": -4,
+   "cue": "1.panic"
+  },
+  {
+   "word": "back",
+   "sfx": "thud",
+   "gain": -6,
+   "cue": "1.panic"
+  },
+  {
+   "sfx": "blip",
+   "gain": -8,
+   "cue": "1.nobody"
+  },
+  {
+   "sfx": "thud",
+   "gain": -8,
+   "cue": "2.dad"
+  },
+  {
+   "word": "wall",
+   "sfx": "bonk",
+   "gain": -6,
+   "cue": "2.dad"
+  },
+  {
+   "sfx": "rustle",
+   "gain": -6,
+   "cue": "2.mum"
+  },
+  {
+   "word": "hay",
+   "sfx": "rustle",
+   "gain": -7,
+   "cue": "2.mum"
+  },
+  {
+   "sfx": "step_stone",
+   "gain": -7,
+   "cue": "2.trough"
+  },
+  {
+   "word": "chicken",
+   "sfx": "boing",
+   "gain": -5,
+   "cue": "2.trough"
+  },
+  {
+   "word": "head",
+   "sfx": "bonk",
+   "gain": -6,
+   "cue": "2.trough"
+  },
+  {
+   "sfx": "stomp",
+   "gain": -5,
+   "cue": "2.golem"
+  },
+  {
+   "word": "night",
+   "sfx": "clank",
+   "gain": -7,
+   "cue": "2.golem"
+  },
+  {
+   "sfx": "creak",
+   "gain": -8,
+   "cue": "2.life"
+  },
+  {
+   "word": "hurt",
+   "sfx": "crack",
+   "gain": -7,
+   "cue": "2.life"
+  },
+  {
+   "sfx": "whoosh_low",
+   "gain": -6,
+   "cue": "3.burnt"
+  },
+  {
+   "word": "black",
+   "sfx": "crackle",
+   "gain": -8,
+   "cue": "3.burnt"
+  },
+  {
+   "sfx": "whoosh",
+   "gain": -7,
+   "cue": "3.pillow"
+  },
+  {
+   "word": "pillow",
+   "sfx": "rustle",
+   "gain": -6,
+   "cue": "3.pillow"
+  },
+  {
+   "sfx": "sparkle",
+   "gain": -6,
+   "cue": "3.dust"
+  },
+  {
+   "word": "hill",
+   "sfx": "gust",
+   "gain": -7,
+   "cue": "3.dust"
+  },
+  {
+   "sfx": "step_stone",
+   "gain": -8,
+   "cue": "3.elder"
+  },
+  {
+   "sfx": "sting",
+   "gain": -6,
+   "cue": "3.warn"
+  },
+  {
+   "sfx": "step_stone",
+   "gain": -7,
+   "cue": "3.walk"
+  },
+  {
+   "word": "door",
+   "sfx": "thud",
+   "gain": -4,
+   "cue": "3.walk"
+  },
+  {
+   "sfx": "pop",
+   "gain": -6,
+   "cue": "4.friend"
+  },
+  {
+   "word": "bucket",
+   "sfx": "clank",
+   "gain": -5,
+   "cue": "4.friend"
+  },
+  {
+   "sfx": "step_grass",
+   "gain": -8,
+   "cue": "4.lunch"
+  },
+  {
+   "word": "well",
+   "sfx": "clank",
+   "gain": -7,
+   "cue": "4.lunch"
+  },
+  {
+   "sfx": "blip",
+   "gain": -7,
+   "cue": "4.why"
+  },
+  {
+   "sfx": "whoosh",
+   "gain": -8,
+   "cue": "4.case"
+  },
+  {
+   "word": "hill",
+   "sfx": "sparkle",
+   "gain": -7,
+   "cue": "4.case"
+  },
+  {
+   "sfx": "creak",
+   "gain": -7,
+   "cue": "4.itch"
+  },
+  {
+   "sfx": "plink",
+   "gain": -6,
+   "cue": "4.question"
+  },
+  {
+   "sfx": "ding",
+   "gain": -5,
+   "cue": "5.decide"
+  },
+  {
+   "sfx": "place",
+   "gain": -5,
+   "cue": "5.wood"
+  },
+  {
+   "word": "wool",
+   "sfx": "place",
+   "gain": -5,
+   "cue": "5.wood"
+  },
+  {
+   "offset": 0.35,
+   "sfx": "hit",
+   "gain": -5,
+   "cue": "5.craft"
+  },
+  {
+   "offset": 0.95,
+   "sfx": "hit",
+   "gain": -5,
+   "cue": "5.craft"
+  },
+  {
+   "word": "door",
+   "sfx": "place",
+   "gain": -6,
+   "cue": "5.craft"
+  },
+  {
+   "word": "shook",
+   "sfx": "heartbeat",
+   "gain": -4,
+   "cue": "5.hum"
+  },
+  {
+   "offset": 0.65,
+   "sfx": "crackle",
+   "gain": -6,
+   "cue": "5.hum"
+  },
+  {
+   "sfx": "sparkle",
+   "gain": -4,
+   "cue": "5.spark"
+  },
+  {
+   "word": "stung",
+   "sfx": "zip",
+   "gain": -5,
+   "cue": "5.spark"
+  },
+  {
+   "sfx": "blip",
+   "gain": -8,
+   "cue": "5.laugh"
+  },
+  {
+   "sfx": "scrape",
+   "gain": -6,
+   "cue": "6.drag"
+  },
+  {
+   "word": "house",
+   "sfx": "step_grass",
+   "gain": -7,
+   "cue": "6.drag"
+  },
+  {
+   "sfx": "chime",
+   "gain": -7,
+   "cue": "6.soft"
+  },
+  {
+   "sfx": "step_grass",
+   "gain": -6,
+   "cue": "6.chase"
+  },
+  {
+   "word": "bucket",
+   "sfx": "clank",
+   "gain": -5,
+   "cue": "6.chase"
+  },
+  {
+   "sfx": "whoosh",
+   "gain": -5,
+   "cue": "6.shout"
+  },
+  {
+   "word": "flopped",
+   "sfx": "thud",
+   "gain": -4,
+   "cue": "6.flop"
+  },
+  {
+   "sfx": "riser",
+   "gain": -3,
+   "cue": "6.glow"
+  },
+  {
+   "word": "hot",
+   "sfx": "fire_whoosh",
+   "gain": -3,
+   "cue": "6.glow"
+  },
+  {
+   "sfx": "whoosh",
+   "gain": -4,
+   "cue": "6.jump"
+  },
+  {
+   "word": "hissed",
+   "sfx": "crackle",
+   "gain": -4,
+   "cue": "6.jump"
+  },
+  {
+   "word": "leaped",
+   "sfx": "boing",
+   "gain": -5,
+   "cue": "6.splash"
+  },
+  {
+   "word": "dumped",
+   "sfx": "splash",
+   "gain": -2,
+   "cue": "6.splash"
+  },
+  {
+   "sfx": "gust",
+   "gain": -3,
+   "cue": "6.steam"
+  },
+  {
+   "word": "dark",
+   "sfx": "power_down",
+   "gain": -4,
+   "cue": "6.steam"
+  },
+  {
+   "sfx": "heartbeat",
+   "gain": -6,
+   "cue": "7.shake"
+  },
+  {
+   "sfx": "whoosh",
+   "gain": -7,
+   "cue": "7.point"
+  },
+  {
+   "sfx": "step_grass",
+   "gain": -6,
+   "cue": "7.climb"
+  },
+  {
+   "word": "top",
+   "sfx": "step_grass",
+   "gain": -6,
+   "cue": "7.climb"
+  },
+  {
+   "sfx": "gust",
+   "gain": -5,
+   "cue": "7.edge"
+  },
+  {
+   "sfx": "riser",
+   "gain": -4,
+   "cue": "8.delay"
+  },
+  {
+   "sfx": "sting",
+   "gain": -3,
+   "cue": "8.void"
+  },
+  {
+   "sfx": "whoosh_low",
+   "gain": -4,
+   "cue": "8.pillars"
+  },
+  {
+   "sfx": "boom",
+   "gain": -4,
+   "cue": "8.slab"
+  },
+  {
+   "sfx": "hit",
+   "gain": -4,
+   "cue": "8.list1"
+  },
+  {
+   "sfx": "sparkle",
+   "gain": -4,
+   "cue": "8.list2"
+  },
+  {
+   "sfx": "clank",
+   "gain": -4,
+   "cue": "8.list3"
+  },
+  {
+   "sfx": "thud",
+   "gain": -4,
+   "cue": "8.list4"
+  },
+  {
+   "sfx": "sting",
+   "gain": -4,
+   "cue": "8.reread"
+  },
+  {
+   "sfx": "boom",
+   "gain": -2,
+   "cue": "9.roar"
+  },
+  {
+   "sfx": "riser",
+   "gain": -3,
+   "cue": "9.dragon"
+  },
+  {
+   "sfx": "whoosh_low",
+   "gain": -3,
+   "cue": "9.wings"
+  },
+  {
+   "word": "ridge",
+   "sfx": "gust",
+   "gain": -3,
+   "cue": "9.wings"
+  },
+  {
+   "word": "hands",
+   "sfx": "clank",
+   "gain": -4,
+   "cue": "9.bucket"
+  },
+  {
+   "sfx": "ding",
+   "gain": -5,
+   "cue": "9.sub"
+  }
+ ]
 }
