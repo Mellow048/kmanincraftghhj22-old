@@ -39,6 +39,8 @@ import { film as inThisTownIHadFourTinyDads } from "./videos/in-this-town-i-had-
  * Every film in the project, registered for Remotion.
  * `npm run new -- "My Title"` appends to this list automatically.
  */
+import { film as inThisTownNobodyWasAllowedToSleepInABed } from "./videos/in-this-town-nobody-was-allowed-to-sleep-in-a-bed/film";
+
 export const FILMS = [
   theSchedule,
   theHallway,
@@ -76,4 +78,5 @@ export const FILMS = [
   stillRushingTheThirdOne,
   thatsMeTheElbow,
   inThisTownIHadFourTinyDads,
+  inThisTownNobodyWasAllowedToSleepInABed,
 ];
