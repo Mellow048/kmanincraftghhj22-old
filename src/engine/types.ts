@@ -6,6 +6,12 @@ import type { EaseName, Vec3 } from "./math";
  * Every shot must fill in `note` with the storytelling reason for the move.
  */
 export type Shot = {
+  /** Required visible subjects for picture-checked films. */
+  subjects?: ShotSubject[];
+  /** Held beat or camera reveal with no stage motion. */
+  stillReason?: "held-beat" | "camera-reveal";
+  /** Per-cut grade preset. */
+  grade?: string;
   /** Seconds into the scene when this shot begins. 0 for the first shot. */
   at: number;
   /** Duration of this shot in seconds. */
@@ -94,6 +100,8 @@ export type CaptionSettings = {
   size?: number;
   /** "upper" (default) or "lower". */
   letterCase?: "upper" | "lower";
+  highlightWords?: string[];
+  dangerWords?: string[];
 };
 
 export type SceneDef = {
@@ -112,6 +120,7 @@ export type SceneDef = {
 };
 
 export type LookPreset =
+  | "overworld-golden"
   | "hospital-night"
   | "hallway-night"
   | "ward-night"
@@ -217,6 +226,8 @@ export type FilmConfig = {
    * own rules; `npm run check` lints the film against that topic's profile.
    */
   topic?: string;
+  /** Newer topic picture-gate switch; inert in the old framework. */
+  pictureCheck?: boolean | string;
   /**
    * A named cut of the topic, e.g. "short". The topic's topic.json lists its cuts;
    * a cut's length and word limits replace the topic's when `npm run check` runs.
@@ -246,3 +257,13 @@ export type FilmConfig = {
 
 /** HUD payload used by the newer topic packs (port compatibility). */
 export type ShotHud = Record<string, unknown>;
+
+/** Required visible volume of a keyed stage element (port compatibility). */
+export type ShotSubject = {
+  key: string;
+  center: Vec3;
+  size: Vec3;
+  body?: [number, number];
+  active?: [number, number];
+  occlusion?: string;
+};

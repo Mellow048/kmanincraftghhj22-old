@@ -44,3 +44,7 @@ export * from "../Shared";
 
 export { VillageStreet } from "../InThisTown/places";
 export * from "./maps";
+
+// Ported from the newer framework for the old engine.
+export { Creeper, Zombie } from "../InThisTown/monsters";
+export { ShopStand, CampfireProp, CraftingStation } from "../Shared/universal";

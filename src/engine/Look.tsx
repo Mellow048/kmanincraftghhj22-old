@@ -32,6 +32,13 @@ type Preset = {
  * practical, one cool kicker. A scene lit by one light looks like a test scene.
  */
 export const LOOKS: Record<LookPreset, Preset> = {
+  "overworld-golden": {
+    bg: "#8ec5ff", fog: "#bcd9ff", fogDensity: 0.012,
+    ambient: { color: "#ffe6bd", intensity: 1.1 },
+    hemi: { sky: "#bcd9ff", ground: "#7a8c5a", intensity: 1.2 },
+    key: { color: "#fff1c9", intensity: 2.2, position: [7, 9, 5], shadow: true },
+    fills: [],
+  },
   "hospital-night": {
     bg: "#030913",
     fog: "#071426",
