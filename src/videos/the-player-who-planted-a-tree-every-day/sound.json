@@ -1,0 +1,97 @@
+{
+  "film": "the-player-who-planted-a-tree-every-day",
+  "README": "Dual-track Server Lore score. Happy mystery -> sad fire/book/breaking -> 1.6s Discord silence -> happy owner, rally, forest and CTA.",
+  "music": {
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "gain": -12.8,
+    "trackFrom": 2.5,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "hope",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5,
+        "gain": 0,
+        "why": "Bright daily-tree mystery and the first question about Finn's odd habit."
+      },
+      {
+        "from": "2.fire",
+        "mood": "sad",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "gain": 0.5,
+        "why": "The burned hometown, family escape, 412-page promise, broken sapling and Discord post share one sad emotional arc."
+      },
+      {
+        "from": "4.silence",
+        "mood": "none",
+        "why": "The full 1.6-second nobody-typed cue becomes an emotional breath immediately before the Owner logs in."
+      },
+      {
+        "from": "4.owner",
+        "mood": "hope",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5,
+        "gain": 0,
+        "why": "Owner login, apology, sunrise rally and 200-sapling build bring Up Happy cleanly back."
+      },
+      {
+        "from": "5.trees",
+        "mood": "wonder",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "gain": 0.5,
+        "why": "Day-seven forest, page 413, protected grove, exact dedication sign and subscribe payoff."
+      }
+    ]
+  },
+  "beds": [
+    { "from": "1.hook", "to": "2.book", "bed": "village" },
+    { "from": "2.fire", "to": "2.promise", "bed": "fire" },
+    { "from": "2.count", "to": "3.watch", "bed": "village" },
+    { "from": "3.shame", "to": "4.silence", "bed": "room" },
+    { "from": "4.owner", "to": "4.sorry", "bed": "night" },
+    { "from": "4.rally", "to": "5.cta", "bed": "village" }
+  ],
+  "sfx": [
+    { "cue": "1.hook", "word": "planted", "sfx": "dig", "trim": 6, "why": "Finn presses the hook sapling into the grey spawn." },
+    { "cue": "1.spawn", "sfx": "step_stone", "repeat": 2, "every": 0.38, "trim": 6, "why": "Finn crosses the public stone spawn." },
+    { "cue": "1.grey", "sfx": "gust", "trim": 6, "why": "A cold open wind across the empty grey platform." },
+    { "cue": "1.place", "sfx": "place", "trim": 2, "why": "The single sapling is placed." },
+    { "cue": "1.place", "word": "logged", "sfx": "power_down", "trim": 1, "why": "Finn logs off and leaves the sapling alone." },
+    { "cue": "1.next", "word": "gone", "sfx": "break", "trim": 2, "why": "The next-day planting square is empty." },
+    { "cue": "1.again", "word": "planted", "sfx": "dig", "trim": 2, "why": "Finn replaces the cleared sapling." },
+    { "cue": "1.chat", "sfx": "blip", "repeat": 2, "every": 0.58, "trim": 2, "why": "Farming and griefing accusations type into chat." },
+    { "cue": "1.fine", "word": "paid", "sfx": "chime", "trim": 2, "why": "The emerald fine passes from Finn to the mod." },
+    { "cue": "2.ask", "sfx": "step_stone", "repeat": 2, "every": 0.40, "trim": 2, "why": "The narrator walks over to ask Finn why." },
+    { "cue": "2.book", "sfx": "paper", "trim": 2, "why": "Finn hands over the written book and opens its dated page." },
+    { "cue": "2.fire", "sfx": "fire_whoosh", "dur": 0.8, "trim": 2, "why": "The sepia hometown fire catches across the timber shells." },
+    { "cue": "2.town", "sfx": "step_grass", "repeat": 3, "every": 0.38, "trim": 2, "why": "The nine-year-old and his family leave before dawn." },
+    { "cue": "2.nothing", "word": "chest", "sfx": "creak", "trim": 2, "why": "The family's single chest opens as they carry it away." },
+    { "cue": "2.promise", "word": "plant", "sfx": "place", "trim": 2, "why": "Young Finn plants the first tree of his promise." },
+    { "cue": "2.count", "sfx": "paper", "repeat": 3, "every": 0.30, "trim": 2, "why": "Pages flicker toward the numbered 412 total." },
+    { "cue": "2.one", "sfx": "sparkle", "dur": 0.45, "trim": 2, "why": "Saplings rise beside the one-page-one-tree book." },
+    { "cue": "3.mod", "sfx": "step_stone", "repeat": 2, "every": 0.40, "trim": 6, "why": "Finn arrives and finds the mod waiting." },
+    { "cue": "3.rule", "sfx": "stamp", "trim": 1, "why": "The no-builds rule sign and warning land together." },
+    { "cue": "3.finn", "word": "planted", "sfx": "dig", "trim": 2, "why": "Finn nods, then plants anyway." },
+    { "cue": "3.break", "word": "broke", "sfx": "break", "trim": 2, "why": "The mod snaps the sapling in front of Finn." },
+    { "cue": "3.quiet", "sfx": "rustle", "repeat": 3, "every": 0.42, "trim": 2, "why": "Finn silently sweeps up the broken leaves." },
+    { "cue": "3.book2", "sfx": "paper", "trim": 2, "why": "Finn opens the book and writes page 412." },
+    { "cue": "3.watch", "sfx": "tick", "pitch": 0.85, "trim": 3, "why": "A quiet tick under the narrator's choice not to speak." },
+    { "cue": "3.shame", "sfx": "paper", "pitch": 0.85, "trim": 3, "why": "That night the narrator opens the book again at the desk." },
+    { "cue": "4.post", "sfx": "blip", "trim": 2, "why": "The book and its 412-page context post to Discord." },
+    { "cue": "4.silence", "sfx": "tick", "repeat": 2, "every": 0.65, "pitch": 0.8, "trim": 3, "why": "Two restrained ticks mark eleven minutes without a reply." },
+    { "cue": "4.owner", "word": "owner", "sfx": "ding", "note": "E6", "trim": 1, "why": "The Owner login breaks the Discord silence." },
+    { "cue": "4.sorry", "sfx": "blip", "pitch": 0.9, "trim": 2, "why": "The Owner's apology and promise type into chat." },
+    { "cue": "4.rally", "word": "sunrise", "sfx": "bell", "trim": 2, "why": "The sunrise call rallies every player to spawn." },
+    { "cue": "4.plant", "sfx": "place", "repeat": 4, "every": 0.36, "trim": 2, "why": "The 200-player planting montage lands sapling after sapling." },
+    { "cue": "4.grow", "sfx": "rustle", "dur": 0.65, "trim": 2, "why": "The completed sapling grid stirs in the sunrise breeze." },
+    { "cue": "4.finn2", "sfx": "chime", "pitch": 0.9, "trim": 3, "why": "A soft emotional note under Finn's wordless reaction." },
+    { "cue": "5.days", "sfx": "sparkle", "dur": 0.5, "trim": 2, "why": "Day-one soil becomes day-three sprouts in time-lapse." },
+    { "cue": "5.trees", "word": "forest", "sfx": "rustle", "dur": 0.8, "trim": 2, "why": "The full day-seven canopy rises around Finn." },
+    { "cue": "5.book3", "sfx": "paper", "trim": 2, "why": "Finn reopens the completed 412-page promise." },
+    { "cue": "5.last", "word": "more", "sfx": "stamp", "trim": 1, "why": "The quill finishes new page 413." },
+    { "cue": "5.owner2", "sfx": "clank", "trim": 2, "why": "The protected-grove boundary and rule lock into place." },
+    { "cue": "5.sign", "word": "sign", "sfx": "stamp", "trim": 1, "why": "The exact everyone-and-Finn dedication sign mounts." },
+    { "cue": "5.end", "sfx": "chime", "repeat": 2, "every": 0.65, "trim": 2, "why": "Finn and the server join together at six before the closing request." },
+    { "cue": "5.cta", "word": "Subscribe", "sfx": "ding", "note": "E6", "trim": 1, "why": "The post-payoff growth-themed subscribe request closes the film." }
+  ]
+}
