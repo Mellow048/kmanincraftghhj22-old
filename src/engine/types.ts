@@ -31,6 +31,10 @@ export type Shot = {
 
   /** Vertical field of view, degrees. Default 38. Ignored when `focalLength` is set. */
   fov?: number;
+  /** Framing aid from the newer framework. */
+  screenOffset?: [number, number];
+  /** Newer topic UI payload. */
+  hud?: ShotHud;
   fovTo?: number;
 
   /**
@@ -239,3 +243,6 @@ export type FilmConfig = {
   /** Ordered beats. Total runtime = sum of durations. */
   scenes: SceneDef[];
 };
+
+/** HUD payload used by the newer topic packs (port compatibility). */
+export type ShotHud = Record<string, unknown>;

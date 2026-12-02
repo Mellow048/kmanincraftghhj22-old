@@ -15,3 +15,4 @@ export * from "./props";
 export * from "./story";
 export * from "./textures";
 export * from "./types";
+export * from "./topic-compat";

@@ -359,3 +359,5 @@ export const Fence: React.FC<{ from: Vec3; to: Vec3; height?: number; gap?: numb
     </group>
   );
 };
+
+export { VillageStreet } from './newplaces';

@@ -99,6 +99,12 @@ export type MinecraftAvatarProps = {
 
   /** Anything parented to the right hand. */
   children?: React.ReactNode;
+  /** Newer topic packs: optional torso children override. */
+  torso?: React.ReactNode;
+  /** Newer topic packs: extra hair layer flag. */
+  hairLayer?: boolean;
+  /** Newer topic packs: rim light colour. */
+  rimColor?: string;
   /**
    * Anything worn on the head: a hat, a mask, a pumpkin. It is parented to the head, with its origin
    * at the middle of the head cube, so it nods, turns and lies down with it. +Z is the face.
