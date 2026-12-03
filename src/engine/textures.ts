@@ -741,7 +741,6 @@ export function wheatTex(stalk = "#9a8f3e", ear = "#e3cf78", seed = 1): THREE.Ca
 // ---------------------------------------------------------------------------
 
 export type BlockKind =
-  | "water"
   | "grass"
   | "dirt"
   | "path"
@@ -763,7 +762,6 @@ export type BlockKind =
   | "lava";
 
 export const BLOCK_COLORS: Record<BlockKind, string> = {
-  water: "#2d7ee6",
   grass: "#5fa03c",
   dirt: "#7a5536",
   path: "#b79d63",

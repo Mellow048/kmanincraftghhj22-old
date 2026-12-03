@@ -1,37 +1,128 @@
-# Explainer — Visual Metaphor Playbook (Remaster v3.5)
+# Explainer — one question, answered in under a minute
 
-New shorts use the [picture gate](../../docs/PICTURE-GATE.md). Keep `pictureCheck: true`, key the essential on-screen action in each shot, and rehearse before the approved cloud preview.
+A narrator asks one question a nine-year-old would ask ("Why does bread cost more every year?"), and answers it
+with things you can point a camera at. Thirty to sixty seconds. Every sentence is shown, literally, as it is said.
+And the camera never cuts: it **flies** from each thing to the next, through one small world in the sky.
 
-Explain one big money, economics, history, or systems concept (`"<Topic>, explained using Minecraft."`) in **55–100 seconds** using **physical 3D visual metaphors on every single line**, **two contrasting leads (`CitizenLead` + `EliteLead`)**, **fast `1.3–1.8s` cuts**, and a **seamless Frame-0 loop**.
+The subjects the owner named for this topic: money lessons, and what inflation is.
 
-Start with:
+> **PROVISIONAL.** The owner asked for this topic to be built before its reference: "reference which we will do
+> later once youre done". So nothing here is measured from a real video yet. The camera is the framework's own
+> (`docs/CAMERA-BIBLE.md`); the voice, the captions and the sound are the story pipeline's
+> (`docs/STORY-FILMS.md`); the numbers in [`topic.json`](topic.json) are a first setting, so that `npm run check`
+> has something to hold a film to. **The reference will be our own first film** (the owner, asked for a video:
+> "you are the one making that reference!"): `src/videos/why-does-bread-cost-more-every-year/`. He approved its
+> script on 2026-11-13 ("yesboth"). The film is built and rendered (`renders/why-does-bread-cost-more-every-year.mp4`),
+> and it is waiting for him to watch it. When he approves it, measure it and correct this folder
+> ([`reference/`](reference/README.md) says how). No film of this topic has been approved yet.
+
+## Start here
+
 ```bash
-npm run new -- "Inflation Explained Using Minecraft" --topic explainer
+npm run new -- "Why Bread Costs More" --topic explainer
 ```
 
-**Lead name is always Felint.** For new Explainers use `<Felint />` from the topic kit; it supplies the canonical nameplate. Write **Felint** in narration and captions too, never Leo or Miles. The legacy `variant="leo"` is a skin key, not a character name. Leave approved cuts unchanged.
+That gives you a film folder made from this topic's starter ([`template/`](template/)): a script page to fill in, a
+`kit.tsx` wired to the pack, two islands, and one scene whose camera already flies between two stops. It does not
+give you an explanation.
 
-## 1. Visual Metaphor Formula (Zero Stiff Talking Heads)
-**Every sentence MUST have a physical 3D gag or metaphor moving on screen** — never just two characters standing in place explaining:
-* **Prices & Markets:** **`ShopStall`** (wooden counter + torches + spinning floating Pickaxe + **`PriceBillboard`**) — flip `price` (`10 -> 20`) on the exact `wordAt` with `<Puffs>` + `<Bits>`!
-* **Saving & Progress:** **`FloatingItemPyramid`** (`count={1..10}`) floating above `CitizenLead`'s head while they mine/work and a day sign (`MON -> WED -> SUN`) flips behind them.
-* **Printing / Spawning Money:** **`CommandBoard`** (`> /give @mods emerald 1000`, `progress={ramp(t, 0, 0.7)}`) + **`EmeraldFountain`** (`t={t - burstWord}`) raining spinning emeralds everywhere + **`Printer`** spitting green bills!
-* **Purchasing Power & Trade-offs:** **`Balance`** (3D tipping wooden scale comparing 10 emeralds vs 1 pickaxe) and **`OrbitingItemRing`** (10 emeralds orbiting in front of `CitizenLead`).
-* **Rules, Votes & Institutions:** **`RuleBoard`** (`chaos` vs `order`), **`BallotBox`**, **`DetailedBookshelf`**, **`CouncilTable`**, **`StoneBillboard`** (flush front-depth framing, zero wood/border Z-clipping), **`ChatToast`**, **`FloatingNumber`**, **`MysteryRecruit`** (high-contrast silhouette recruits with floating `?` badge for multi-tier group visualizations), **`MinecraftFire`** & **`MinecraftHeartBar`** (`Topics/Shared`).
-* **Distinct Channel Cast (`Topics/Explainer/cast.tsx`):** Always use **`CitizenLead`** (everyday saver/worker) and **`EliteLead`** (`pres` / `general` / `tycoon`) + **`Official`** + **`ExplainerCrowd`** (workers with hard hats actively walking/building). Nametags auto-face the camera via `useFrame` quaternion billboarding automatically.
-* **Roof-Mounted Shop Signs & Auto-Fit `<Sign>` (`src/engine/textures.ts`):** Mount booth/shop `<StoneBillboard>` labels above roof awnings (`y ≈ 3.25`) so characters never stand in front of the words, and use `posterTex` (`192×256` auto-fit) so multi-line `<Sign>` captions never clip off horizontal margins.
+## Which kind of film is it?
 
-## 2. Camera, Framing & Seamless Loop
-* **Front-facing & 9:16-safe:** Use **`cam.front({ actor, facing })`** and **`cam.twoShot({ a, b, facing })`** at `dist: 4.6–6.5m, fov: 44–46°` so giant signs (`PriceBillboard`, `CommandBoard`), floating emerald pyramids, and both characters NEVER get cropped off the narrow 9:16 edges.
-* **75–85% `cam.push` / `cam.front` / `cam.twoShot` / `cam.truck`.** Avoid dizzying orbits and do not blanket-apply `screenOffset`.
-* **Cold-Open -> Seamless Loop:** Open Frame 0 on the signature visual (`ShopStall` + `10` emeralds + `"<Topic>, explained using Minecraft."`). End mid-clause (`"And that's..."`) on the **exact same Frame-0 camera and stage** so YouTube Shorts loops seamlessly.
-* **Captions & Audio (`Topics/Explainer/SOUND.md`):** `y: 0.72`, `motion: "on-beat"`, `dangerWords` + `highlightWords`. Always use `Topics/Explainer/explainer_bgm_loop.wav` at `gain: -12` (`musicUnderVoiceDb: [9, 21]`) so BGM drives energy without overpowering the voice. The approved `tariffs-explained` reference sits at `-15.4` gain / `17.3 dB` under voice with **0 buried SFX** — match that clarity.
+| The request | It is |
+|---|---|
+| "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation | **This topic** |
+| "What if the sun went out?", answered with facts about what would happen | **This topic.** It is an explanation with "what if" in the title. Pass `--topic explainer` |
+| "What if you could …", a kid who gets a power and what happened to him | [`Topics/WhatIf`](../WhatIf/README.md). That is a story |
+| "In this town, …" | [`Topics/InThisTown`](../InThisTown/README.md) |
 
-## 3. What the Owner Wants / Doesn't Want / Loves (Explainer v8 Standard)
-* **Loves:** Literal geography & physical economy metaphors (e.g., [`reference/tariffs-explained/`](reference/tariffs-explained/README.md): separate Red/Blue Islands across real ocean water + oak bridge, `StoneBillboard` shop price readouts, twin `BEFORE`/`AFTER` chests, relatable lead `Felint` vs contrasting elites, seamless Frame-0 loop).
-* **Wants:** Elevated unclipped signs (`StandingRuleSign` — NEVER submerged in ground), wide 9:16-safe framing so both chests/leads fit cleanly, balanced `overworld-golden` lighting (zero white sun washout), lively acting on every shot, and continuous BGM with 0 buried SFX.
-* **Doesn't want:** Coplanar ground Z-fighting, overlapping 3D text + 2D HUD banners, cropped signs/people, generic village-street backdrops pretending to be two countries/islands, or weak/missing music.
+If you cannot tell whether a "what if" is a story or an explanation, ask the owner one question.
 
-**Before writing the script or shots:** Open our approved full source + MP4 reference [`reference/tariffs-explained/`](reference/tariffs-explained/README.md) (and [`reference/README.md`](reference/README.md)) plus [`REFERENCE-STUDY.md`](REFERENCE-STUDY.md) — exact 8-step loopable flow, plain 9-year-old English, physical character motion, and lateral pan/truck camera grammar.
+## Read in this order
 
-*Optional deep dives: `Topics/Explainer/SOUND.md`, `Topics/Explainer/PACK.md`, `Topics/Explainer/SCRIPT.md`.*
+1. This page.
+2. [`SCRIPT.md`](SCRIPT.md) — how an explanation is written: one question, one answer, one idea a line.
+3. [`SHOTS.md`](SHOTS.md) — the flight: stops, islands, and why nothing an explainer shows lives in a shot.
+4. [`PACK.md`](PACK.md) — what already exists: the stage, money, charts you can stand next to, goods.
+5. [`SOUND.md`](SOUND.md) — the sounds of money and of numbers, and what differs from a story film's sound.
+6. [`docs/STORY-FILMS.md`](../../docs/STORY-FILMS.md) — the engine side: script → voice → timing → picture → captions → sound.
+7. [`docs/CAMERA-BIBLE.md`](../../docs/CAMERA-BIBLE.md) — the camera grammar this topic flies by.
+
+## What changes from the base rules
+
+These apply to a film that declares `topic: "explainer"`, and to nothing else.
+
+| Base rule (`AGENTS.md`) | Explainer |
+|---|---|
+| 18–20 s, ceiling 21 s | 30–58 s. Never over 60 s. (`cut: "long"`: 60–118 s, never over 120 s) |
+| Times of a camera move are typed by hand (`at`, `dur`) | The recorded voice is the clock. Each line of `narration.md` is one **stop**, and the camera flies to it as the line begins (`flightScene`) |
+| The camera never teleports; `npm run check` warns about a jump | The same promise, enforced: `film.tsx` calls `unbroken(film.scenes)`, which throws if the camera jumps. At most 2 declared hard cuts a film |
+| 3–5 shots in 20 s | One stop for each line: about 12–25 in a film. A new stop every 2–4 s (median 1.8–4.0 s). Nothing rests over 7 s |
+| A scene owns its actors and its performance | A scene owns its **exhibit** (`ExhibitN`) and its route. The exhibit is mounted by `world.tsx` for the whole film and driven by the film's clock, because a camera that flies away from a thing still sees it |
+| Narration optional, 4–7 lines, no recorded voice | A recorded narrator, present tense, talking to "you". 110–250 words. One idea a line |
+| No overlays; text only on 3D signs | One-word captions, drawn by the engine. And every number is a **thing in the world**: a tag, a bar, a stack (`PACK.md`) |
+| "Music: low drone, one pulse" | Music in three or more sections, the air of the place, and 40 or more sound effects a minute, built by `scripts/sound.py` from the film's `sound.json` |
+| The last frame is a button | The last line is the subscribe line, and it belongs to the explanation |
+| Started from `templates/video/` | Started from this topic's `template/`, and built from its pack |
+
+Everything else in `AGENTS.md` still holds: one folder per film, real 3D sets, the picture shows what the voice
+says, deterministic code, atmosphere in the world, and the render policy.
+
+## What makes an explanation work
+
+These are the rules this folder is built on. They are a first setting, like the numbers, until a reference is measured.
+
+1. **One question.** The title is the question. The film ends when it is answered.
+2. **One thing everybody knows.** A loaf of bread and its price. Every later number is measured against it.
+3. **One person it happens to.** Sam. Whatever is explained happens to Sam, so the viewer has somebody to be.
+4. **One idea a line, one stop a line.** If a line has two things in it, it is two lines.
+5. **A number is a thing.** Never a slide. A price is a tag on the loaf. "It doubled" is a bar that grows past Sam's head.
+6. **Show it on the word.** The tag pops on "price". The bar grows on "doubled". Not a second before or after.
+7. **The camera never lets go.** It flies from one thing to the next, so the viewer sees how the ideas are joined.
+8. **The surprising part comes late.** The cause everybody knows first; the part they do not know just before the end.
+9. **End on the viewer.** The last picture is what this means for them, and then the subscribe line.
+
+## Work order
+
+1. `npm run new -- "…" --topic explainer`.
+2. Write the question, and the answer in ONE sentence a nine-year-old could repeat. If you cannot, you cannot
+   explain it yet: read more first.
+3. Write `src/videos/<film>/narration.md` to the beat sheet in `SCRIPT.md`. One line of script per stop. Fill in the
+   table of what each line SHOWS before you write the lines.
+4. `python3 scripts/narration.py build <film> --estimate`. Fix length and rhythm now, while it is only text.
+5. **Get the script approved by the owner before anything is built.** Then record one clip per `# clip` line and
+   run `build` again without `--estimate`.
+6. Lay out the islands in `kit.tsx` (`PLACE`) and `world.tsx`, one for each idea, with the pack's parts. Name the
+   route (`STOPS`). Then the scenes: one `sceneN.tsx` per beat, each with its `ExhibitN` and its flight.
+7. `npm run typecheck && npm run check`.
+8. One still per stop (`npm run shots -- <film> --at 0.9`: the frame the camera comes to rest on), read as a
+   contact sheet, fixed, and looked at again. Then `--at 0.2` for where it is in mid-flight.
+9. **The sound** ([`SOUND.md`](SOUND.md)): `python3 scripts/sound.py draft <film>`, write the sheet stop by stop,
+   `python3 scripts/sound.py build <film>`, read the report, and point `film.tsx` at the mix.
+10. `npm run typecheck && npm run check` again, then the render. The render policy in `AGENTS.md` applies.
+11. Hand it over with what you could not judge: the sound was measured, not heard.
+
+`npm run check` tells you where you are at every step: which script line has no stop yet, whether the timing is
+still an estimate, and whether the mix is older than the script.
+
+## What is in this folder
+
+| | |
+|---|---|
+| `topic.json` | The numbers `npm run check` enforces for this topic, its camera rule, the limits of the sound. `state: "PROVISIONAL"` until a reference is measured |
+| `SCRIPT.md`, `SHOTS.md`, `SOUND.md` | The three playbooks: the explanation, the flight, the sound |
+| `PACK.md`, `pack.jpg` | The catalogue of the pack |
+| `index.ts` | The pack, from one import: `import { Island, Coin, flightScene } from "../../../Topics/Explainer"` |
+| `flight.tsx` | The camera: `stop`, `near`, `flightScene`, `unbroken` |
+| `stage.tsx` | Island, Sun, Plinth, Signpost, Bridge |
+| `money.tsx` | Coin, CoinStack, CoinPile, Bill, BillStack, MoneyBag, Chest, Printer |
+| `charts.tsx` | PriceTag, Bar, BarChart, Arrow, Balance |
+| `goods.tsx` | Bread, Apple, Crate, BreadShelf |
+| `template/` | The starter film that `npm run new -- … --topic explainer` copies |
+| `sheet/` | The source of `pack.jpg`: a film that only shows the parts. `PACK.md` says how to rebuild it |
+| `reference/` | Empty until the topic's first film is approved: the owner asked us to make the reference ourselves. What to do when it is |
+
+Parts used by more than one topic (numbers and icons in cubes, the film's clock, twelve people, the villagers and
+their houses, the red "Subscribe" sign) are in [`Topics/Shared`](../Shared/README.md) and are passed on by this pack.
+
+Films live in `src/videos/`. A film's own `kit.tsx` holds only what belongs to that one explanation: its route, its
+islands, its Sam. Anything new that a second film could use goes into the pack ([`PACK.md`](PACK.md) says how).

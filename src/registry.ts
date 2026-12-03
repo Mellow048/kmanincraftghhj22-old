@@ -7,6 +7,7 @@ import { film as superpowerAt18 } from "./videos/in-this-town-superpower-at-18/f
 import { film as superpowerAt18Part2 } from "./videos/in-this-town-superpower-at-18-part-2/film";
 import { film as inThisTownNobodyLookedAtTheMoon } from "./videos/in-this-town-nobody-looked-at-the-moon/film";
 import { film as whatIfYouCouldSeeWhoHadACrushOnYou } from "./videos/what-if-you-could-see-who-had-a-crush-on-you/film";
+import { film as whyDoesBreadCostMoreEveryYear } from "./videos/why-does-bread-cost-more-every-year/film";
 import { film as monsterVillage } from "./videos/in-this-town-monster-village/film";
 import { film as inThisTownILiveInAMonsterVillagePart2 } from "./videos/in-this-town-monster-village-part-2/film";
 import { film as inThisTownEveryoneGetsARobotAt18 } from "./videos/in-this-town-robot-at-18/film";
@@ -26,21 +27,11 @@ import { film as inThisTownAStrangerMovedIntoMyHouse } from "./videos/in-this-to
 import { film as inThisTownBeingScaredIsMyJob } from "./videos/in-this-town-being-scared-is-my-job/film";
 import { film as inThisTownIHaveFortyMinutes } from "./videos/in-this-town-i-have-forty-minutes/film";
 import { film as inThisTownWeLostTheVote } from "./videos/in-this-town-we-lost-the-vote/film";
-import { film as inThisTownMeAndMyShadowDontGetAlong } from "./videos/in-this-town-me-and-my-shadow-dont-get-along/film";
-import { film as whatIfYouCouldSmellALie } from "./videos/what-if-you-could-smell-a-lie/film";
-import { film as inThisTownMyBrotherGotBitten } from "./videos/in-this-town-my-brother-got-bitten/film";
-import { film as inThisTownIHadNeverSeenTheSun } from "./videos/in-this-town-i-had-never-seen-the-sun/film";
-import { film as theBarberWhoNeverWentToParties } from "./videos/the-barber-who-never-went-to-parties/film";
-import { film as stillRushingTheThirdOne } from "./videos/still-rushing-the-third-one/film";
-import { film as thatsMeTheElbow } from "./videos/thats-me-the-elbow/film";
-import { film as inThisTownIHadFourTinyDads } from "./videos/in-this-town-i-had-four-tiny-dads/film";
 
 /**
  * Every film in the project, registered for Remotion.
  * `npm run new -- "My Title"` appends to this list automatically.
  */
-import { film as inThisTownNobodyWasAllowedToSleepInABed } from "./videos/in-this-town-nobody-was-allowed-to-sleep-in-a-bed/film";
-
 export const FILMS = [
   theSchedule,
   theHallway,
@@ -51,6 +42,7 @@ export const FILMS = [
   superpowerAt18Part2,
   inThisTownNobodyLookedAtTheMoon,
   whatIfYouCouldSeeWhoHadACrushOnYou,
+  whyDoesBreadCostMoreEveryYear,
   monsterVillage,
   inThisTownILiveInAMonsterVillagePart2,
   inThisTownEveryoneGetsARobotAt18,
@@ -70,13 +62,4 @@ export const FILMS = [
   inThisTownBeingScaredIsMyJob,
   inThisTownIHaveFortyMinutes,
   inThisTownWeLostTheVote,
-  inThisTownMeAndMyShadowDontGetAlong,
-  whatIfYouCouldSmellALie,
-  inThisTownMyBrotherGotBitten,
-  inThisTownIHadNeverSeenTheSun,
-  theBarberWhoNeverWentToParties,
-  stillRushingTheThirdOne,
-  thatsMeTheElbow,
-  inThisTownIHadFourTinyDads,
-  inThisTownNobodyWasAllowedToSleepInABed,
 ];

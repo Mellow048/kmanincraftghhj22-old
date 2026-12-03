@@ -1,26 +1,5 @@
 # AGENTS.md — The Director's Contract
 
-## 0. Before everything: read [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
-
-The owner's standing brief, given 2026-11-11, the day Monster Village Part 1 passed 15,000 views. Read it at the
-start of every turn that touches a film — before a script, a scene, a render or a review. It is short and it is
-above the topic rules:
-
-- a hook in the first three seconds: no logo, no greeting, no empty establishing shot;
-- familiar Minecraft things in an unfamiliar human situation — family, secrets, fear, embarrassment, consequences;
-- a seven-beat spine (hook, setup, objective, complication, escalation, twist, payoff) and no scene that earns none of them;
-- the story readable with the sound off: faces, movement, framing, lighting, action and consequence;
-- real shot variety: wide for place and group, medium for interaction, close for reaction, action for the event;
-- uppercase pixel captions, white with a black outline, that match the words actually spoken;
-- atmosphere that changes for a narrative reason — day to sunset to lantern light;
-- the CTA only after the payoff, never over the story;
-- the six-stage workflow, ending in an honest self-review, and the required final output list.
-
-When Monster Village Part 1 is the reference, use the [Part 1 director’s readme](Topics/InThisTown/reference/monster-village/NEW-SHORT.md). Carry its transfer card from pitch to `REVIEW.md`: cite the reference moment, the different choice in this film, and what actually read on screen.
-
-This file decides **which kind** of film is being made. `MASTERPROMPT-01.md` decides **whether it will hold a
-viewer**. A film that satisfies this file and fails that one is not finished.
-
 ## 0. First: which kind of film were you asked for?
 
 This framework makes more than one kind of video. **Decide which one before you read another rule or write a line of
@@ -28,11 +7,9 @@ code.** A film built to the wrong rules cannot be fixed afterwards. It is thrown
 
 | The request… | It is | Read | Start with |
 |---|---|---|---|
-| says "In This Town"; or tells a story that begins "In this town, …"; or asks for a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
-| asks to explain one thing: "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation; or asks a "What if …" that is answered with facts | The topic **Explainer** | [`Topics/Explainer/README.md`](Topics/Explainer/README.md): a continuous camera flight | `npm run new -- "Why Bread Costs More" --topic explainer` |
-| asks for a first-person story, any world, without the town or power premise | **Stories** | [`Topics/Stories/README.md`](Topics/Stories/README.md) | `npm run new -- "…" --topic stories` |
-| asks for a mundane rule taken literally, told flat, with escalating costs | **Deadpan** | [`Topics/Deadpan/README.md`](Topics/Deadpan/README.md) | `npm run new -- "…" --topic deadpan` |
-| says "What if you could …"; or tells the story of a kid who gets a power | The topic **What If** | [`Topics/WhatIf/README.md`](Topics/WhatIf/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "What If You Could …" --topic what-if` |
+| says "In This Town"; or tells a story that begins "In this town, …"; or asks for a storytime, a narrated story of a minute or more, or a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
+| asks to explain one thing: "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation; or asks a "What if …" that is answered with facts | The topic **Explainer** (provisional) | [`Topics/Explainer/README.md`](Topics/Explainer/README.md) and what it lists. From this file, sections 9–11, and rule 3: the camera never teleports | `npm run new -- "Why Bread Costs More" --topic explainer` |
+| says "What if you could …"; or tells the story of a kid who gets a power | The topic **What If** (provisional) | [`Topics/WhatIf/README.md`](Topics/WhatIf/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "What If You Could …" --topic what-if` |
 | names another folder in `Topics/` | That topic | [`Topics/README.md`](Topics/README.md), then the topic's `README.md` | `npm run new -- "…" --topic <id>` |
 | asks for a 20-second short, or for none of the above | The **base film** | This file, from "The base film" down | `npm run new -- "The Title"` |
 | could be either | | | Ask the owner one question. Do not guess |
@@ -42,10 +19,13 @@ tense. It cuts about every two seconds to a recorded voice, captions every word,
 on a twist that was planted in the first minute. A 20-second film with that name is not a short version of it. The
 short version is the topic's own `cut: "short"`: one to two minutes.
 
-**For a narrated film, follow the [directing pass](docs/DIRECTING.md) before calling it ready.** Pick the
-approved reference for the problem at hand, rehearse the word clock and blocking, then review the actual
-picture and sound. The current topic folders/`topic.json` decide routing: the factual flying camera is
-`explainer`; `stories`, `in-this-town`, `what-if` and `deadpan` use story cuts.
+**Explainer and What If are PROVISIONAL.** The owner asked for them before their references. Their rules, packs,
+starters and sounds are in place and `npm run check` holds a film to their numbers, but no number is measured from
+a real video yet, and no film of either has been approved. The owner decided that we make each reference ourselves
+("you are the one making that reference!"): the first film of each topic that he approves becomes it. When that
+happens, measure it and correct the topic: `Topics/<Folder>/reference/README.md` says how. An Explainer is not a story: its
+camera does not cut. It flies from one thing to the next (`flightScene`), which is this file's rule 3 driven by a
+recorded voice.
 
 What a topic gives a film, that the base does not:
 
@@ -53,7 +33,7 @@ What a topic gives a film, that the base does not:
 |---|---|
 | Its own rules, and the numbers the lint enforces | `Topics/<Folder>/README.md`, its playbooks, `topic.json` |
 | A reference film: a finished film of ours that the owner approved and chose, to build like | `reference` in `topic.json`, and its page in `Topics/<Folder>/reference/` |
-| Every other film of ours that the owner approved, each with its source code, its mp4, a log of every shot and what was hard. **Open these before you build** | The topic’s reference index. For In This Town: [`reference/README.md`](Topics/InThisTown/reference/README.md) |
+| Every other film of ours that the owner approved, each with its source code, its mp4, a log of every shot and what was hard. **Open these before you build** | `Topics/<Folder>/reference/README.md`. For In This Town: four films |
 | A pack of approved people, places and things | `Topics/<Folder>/PACK.md` |
 | A starter film | `Topics/<Folder>/template/`, through `npm run new -- "…" --topic <id>` |
 | Music and sound effects | `scripts/sound.py`, and the topic's `SOUND.md` |
@@ -90,9 +70,6 @@ down. So:
 
 ### Read the master prompt first, every time
 
-(The same brief as `MASTERPROMPT-01.md` in section 0 above: the owner gave it twice, to two sessions. The copy named
-here is the one the In This Town films, their `REVIEW.md` files and `OWNER.md` point to.)
-
 `Topics/InThisTown/MASTERPROMPT.md` is the owner's own brief for every In This Town film (2026-11-17): the principles
 of Monster Village part 1, the six-stage workflow, and the eleven things each film must be delivered with. **Read it at
 the start of every session and before every film, and again before reviewing one.** A finished film is reviewed against
@@ -115,8 +92,8 @@ liked or did not like, write it there, with the date.
    changes with the story. The topic's `SOUND.md` says which.
 4. **An approved film does not change.** If you touch the engine or a pack, prove that the finished films' stills are the
    same before and after: `scripts/compare-stills.py`.
-5. **Copy how the reference film is built. Never copy its story**, its sentences or its twist. Every topic has
-   one: `reference` in its `topic.json` names it, and `Topics/<Folder>/reference/README.md` lists the others.
+5. **Copy how the reference film is built. Never copy its story**, its sentences or its twist. A provisional topic
+   has no reference film yet: its `README.md` names the finished film to learn the building from.
 
 ### If the topic's folder is not there
 
@@ -467,8 +444,6 @@ A film is not done until all of these are true:
 - Delete or ignore `out/` artifacts; they are not source.
 - Do not add a dependency that requires a browser download or a cloud key unless the user approves it.
 
-**Deliver on GitHub.** The owner cannot view or download Arena workspace files. Push each requested deliverable to the current working branch and give the owner a verified GitHub link. For a finished film, include the actual MP4 in `renders/` (not just its source or shot sheet) and link directly to the download. Keep scratch renders out of Git. Delivery does not require merging into `main`.
-
 ---
 
 ## 10. API discipline
@@ -491,7 +466,7 @@ npm install                 # once
 npm run dev                 # Remotion Studio
 npm run new -- "The Title"  # scaffold a base film folder + registry entry
 npm run new -- "In This Town, …" --topic in-this-town   # scaffold a topic film from the topic's own starter
-npm run new -- "Why Bread Costs More" --topic explainer # one question, a camera that flies
+npm run new -- "Why Bread Costs More" --topic explainer # …an explainer: one question, a camera that flies
 npm run new -- "What If You Could …" --topic what-if    # …a "What if" story: a kid and one power
 npm run typecheck           # TypeScript
 npm run check               # director/contract lint
@@ -499,8 +474,7 @@ npm run still -- the-title out/frame.png --frame=0
 npm run render -- the-title out/the-title.mp4
 
 # narrated topic films (docs/STORY-FILMS.md)
-python3 scripts/narration.py build the-title --require-alignment  # recordings → voice + word clock
-npm run rehearse -- the-title --final            # selected-film delivery gate; not a visual/audio review
+python3 scripts/narration.py build the-title    # recordings → narration.mp3 + timing.json
 npm run shots -- the-title --only 3.            # one still per shot: the review tool for 90-shot films
 python3 scripts/sound.py draft the-title        # a first sound.json
 python3 scripts/sound.py build the-title        # sound.json + the voice → mix.mp3, and a report to read

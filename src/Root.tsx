@@ -1,10 +1,9 @@
 import { Composition } from "remotion";
 import { FILMS } from "./registry";
-import { SCENERY } from "./scenery";
 
 export const RemotionRoot: React.FC = () => (
   <>
-    {[...FILMS, ...SCENERY].map((film) => (
+    {FILMS.map((film) => (
       <Composition
         key={film.id}
         id={film.id}

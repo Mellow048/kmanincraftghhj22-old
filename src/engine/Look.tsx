@@ -1,11 +1,10 @@
-import { createContext, useContext, useEffect, useMemo, useRef } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import * as THREE from "three";
+import type * as THREE from "three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { pulse, wobble } from "./math";
 import type { Vec3 } from "./math";
-import type { LookPreset, PostSettings, SkySettings } from "./types";
-import { Sky } from "./shaders";
+import type { LookPreset, PostSettings } from "./types";
 
 type Preset = {
   bg: string;
@@ -23,8 +22,6 @@ type Preset = {
   follow?: boolean;
   /** Half-width of the shadow frustum in metres. Default 9. */
   shadowSpan?: number;
-  /** A painted sky for outdoor looks. Without it the background is a flat colour. */
-  sky?: SkySettings;
 };
 
 /**
@@ -32,13 +29,6 @@ type Preset = {
  * practical, one cool kicker. A scene lit by one light looks like a test scene.
  */
 export const LOOKS: Record<LookPreset, Preset> = {
-  "overworld-golden": {
-    bg: "#8ec5ff", fog: "#bcd9ff", fogDensity: 0.012,
-    ambient: { color: "#ffe6bd", intensity: 1.1 },
-    hemi: { sky: "#bcd9ff", ground: "#7a8c5a", intensity: 1.2 },
-    key: { color: "#fff1c9", intensity: 2.2, position: [7, 9, 5], shadow: true },
-    fills: [],
-  },
   "hospital-night": {
     bg: "#030913",
     fog: "#071426",
@@ -97,11 +87,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     hemi: { sky: "#dff0ff", ground: "#4d5a63", intensity: 1.4 },
     key: { color: "#fff3d6", intensity: 3.4, position: [6, 9, 4], shadow: true },
     fills: [{ color: "#bfe0ff", intensity: 2.4, position: [-4, 3, -3], distance: 12 }],
-    sky: {
-      top: "#5ea2dd", horizon: "#dcecf8", bottom: "#9fb0bd",
-      sun: "#fff3d6", sunSize: 260, sunPower: 0.8, haze: 0.6,
-      clouds: 0.45, cloudScale: 1.05, cloudCover: 0.50, cloudHeight: 9, cloudShade: "#e8eef5",
-    },
   },
   "town-day": {
     bg: "#a9cde0",
@@ -111,11 +96,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     hemi: { sky: "#d6eeef", ground: "#6c8073", intensity: 0.78 },
     key: { color: "#ffe1aa", intensity: 2.6, position: [-6, 9, -3], shadow: true },
     fills: [{ color: "#9bc6d9", intensity: 2.5, position: [4, 2.7, 9], distance: 12 }],
-    sky: {
-      top: "#4f97d4", horizon: "#e6f2ea", bottom: "#8ea08f",
-      sun: "#fff0cf", sunSize: 240, sunPower: 0.8, haze: 0.62,
-      clouds: 0.50, cloudScale: 1.05, cloudCover: 0.48, cloudHeight: 9, cloudShade: "#eef3f8",
-    },
   },
   /** Minecraft noon: saturated sky, hard warm sun, cool bounce. Built for phone screens. */
   "overworld-day": {
@@ -128,11 +108,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     fills: [],
     follow: true,
     shadowSpan: 13,
-    sky: {
-      top: "#0a3fbe", horizon: "#7cb6f2", bottom: "#6f8ca6",
-      sun: "#fff4d6", sunDir: [-0.25, 0.42, -1], sunSize: 180, sunPower: 1.0, haze: 0.22,
-      clouds: 0.55, cloudScale: 1.00, cloudCover: 0.46, cloudHeight: 9, cloudShade: "#ffffff",
-    },
   },
   /** Minecraft night: deep blue, a cold moon for shape. Torches in the world do the warm work. */
   "overworld-night": {
@@ -145,11 +120,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     fills: [],
     follow: true,
     shadowSpan: 13,
-    sky: {
-      top: "#030820", horizon: "#1b2a5c", bottom: "#040814",
-      sun: "#dbe6ff", sunSize: 1500, sunPower: 0.45, haze: 0.4,
-      clouds: 0.38, cloudScale: 0.90, cloudCover: 0.52, cloudHeight: 10, cloudShade: "#2a3554",
-    },
   },
   /** The sky has gone wrong: bruise-purple above, and a low warm light from the west picks out whatever stands over the town. */
   "overworld-storm": {
@@ -162,28 +132,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     fills: [],
     follow: true,
     shadowSpan: 13,
-    sky: {
-      top: "#241d3a", horizon: "#6b5f8e", bottom: "#171226",
-      sun: "#ffc79a", sunSize: 90, sunPower: 0.5, haze: 0.85,
-      clouds: 0.90, cloudScale: 0.70, cloudCover: 0.30, cloudHeight: 6, cloudShade: "#3a3450",
-    },
-  },
-  /** Rain by day: the blue gone out of the sky, grey cloud from edge to edge, soft cool light and hardly a shadow. */
-  "overworld-rain": {
-    bg: "#8f9aa8",
-    fog: "#9ea9b6",
-    fogDensity: 0.015,
-    ambient: { color: "#e2e8f2", intensity: 0.85 },
-    hemi: { sky: "#d2dbe8", ground: "#60725a", intensity: 0.95 },
-    key: { color: "#e8eef6", intensity: 1.25, position: [-6, 12, 5], shadow: true },
-    fills: [],
-    follow: true,
-    shadowSpan: 13,
-    sky: {
-      top: "#5d6979", horizon: "#aeb8c4", bottom: "#707a86",
-      sun: "#eef2f8", sunDir: [-0.25, 0.42, -1], sunSize: 30, sunPower: 0.12, haze: 0.9,
-      clouds: 0.9, cloudScale: 0.8, cloudCover: 0.86, cloudHeight: 7, cloudShade: "#687280",
-    },
   },
   /** The last of the sun: an orange sky, a low hard warm key, long shadows. Bright enough for a fight. */
   "overworld-sunset": {
@@ -196,11 +144,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     fills: [],
     follow: true,
     shadowSpan: 13,
-    sky: {
-      top: "#152a70", horizon: "#ffb87e", bottom: "#5c4250",
-      sun: "#ffd9a0", sunDir: [-0.2, 0.16, -1], sunSize: 90, sunPower: 2.2, haze: 0.55,
-      clouds: 0.62, cloudScale: 0.85, cloudCover: 0.42, cloudHeight: 10, cloudShade: "#9a86a8",
-    },
   },
   /**
    * A town that lives by lantern light. The night is nearly black and the moon gives only a thin cold
@@ -216,11 +159,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     fills: [],
     follow: true,
     shadowSpan: 13,
-    sky: {
-      top: "#020615", horizon: "#14224a", bottom: "#040810",
-      sun: "#cfe0ff", sunSize: 2000, sunPower: 0.35, haze: 0.35,
-      clouds: 0.42, cloudScale: 0.90, cloudCover: 0.58, cloudHeight: 10, cloudShade: "#1a2440",
-    },
   },
   /** Beside lava: smoke for a sky, and the ground is the lamp. */
   "lava-shore": {
@@ -231,23 +169,6 @@ export const LOOKS: Record<LookPreset, Preset> = {
     hemi: { sky: "#7a3320", ground: "#ff6a1e", intensity: 1.15 },
     key: { color: "#ffd9b4", intensity: 2.1, position: [-6, 10, 5], shadow: true },
     fills: [],
-    follow: true,
-    shadowSpan: 13,
-    sky: {
-      top: "#2a1008", horizon: "#a3441a", bottom: "#180804",
-      sun: "#ffb070", sunSize: 70, sunPower: 0.8, haze: 0.9,
-      clouds: 0.70, cloudScale: 0.80, cloudCover: 0.45, cloudHeight: 5, cloudShade: "#3a1a10",
-    },
-  },
-  /** A school gym at prom: dark room, but lit enough to read faces, and the colour comes from the decorations. */
-  "prom-night": {
-    bg: "#0a0c1a",
-    fog: "#141630",
-    fogDensity: 0.03,
-    ambient: { color: "#8b90d0", intensity: 0.95 },
-    hemi: { sky: "#9a9ada", ground: "#2a2434", intensity: 0.95 },
-    key: { color: "#ffd8f0", intensity: 1.9, position: [2, 7, 5], shadow: true },
-    fills: [{ color: "#b48aff", intensity: 6, position: [-3, 3.4, 2], distance: 9 }],
     follow: true,
     shadowSpan: 13,
   },
@@ -289,8 +210,6 @@ export const Look: React.FC<{ preset?: LookPreset; post?: PostSettings; focus?: 
   focus,
 }) => {
   const look = LOOKS[preset] ?? LOOKS["hospital-night"];
-  // Presets are stable: a fresh vector here would rebuild the sky material on every film frame.
-  const sunDir = useMemo(() => new THREE.Vector3(...(look.sky?.sunDir ?? look.key?.position ?? [6, 10, 4])), [look]);
   const span = look.shadowSpan ?? 9;
   const keyRef = useRef<THREE.DirectionalLight>(null);
   const follow = look.follow && focus ? focus : null;
@@ -312,12 +231,6 @@ export const Look: React.FC<{ preset?: LookPreset; post?: PostSettings; focus?: 
   return (
     <>
       <color attach="background" args={[look.bg]} />
-      {look.sky ? (
-        <Sky
-          sky={look.sky}
-          sunDir={sunDir}
-        />
-      ) : null}
       <fogExp2 attach="fog" args={[look.fog, look.fogDensity]} />
       <Exposure value={post?.exposure ?? 1.05} />
 

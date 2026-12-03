@@ -113,24 +113,3 @@ export function shade(hex: string, amount: number): string {
     Math.round(amount >= 0 ? v + (255 - v) * amount : v * (1 + amount));
   return `#${[f(r), f(g), f(b)].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
-export function moveBetween(
-  from: Vec3,
-  to: Vec3,
-  t: number,
-  startSec = 0,
-  endSec = 1.2,
-): { position: Vec3; rotationY: number; animDistance: number; moving: boolean } {
-  const span = Math.max(0.001, endSec - startSec);
-  const raw = clamp01((t - startSec) / span);
-  const u = smoothstep(raw);
-  const dx = to[0] - from[0];
-  const dy = to[1] - from[1];
-  const dz = to[2] - from[2];
-  const totalDist = Math.hypot(dx, dy, dz);
-  return {
-    position: [from[0] + dx * u, from[1] + dy * u, from[2] + dz * u],
-    rotationY: totalDist > 1e-4 ? Math.atan2(dx, dz) : 0,
-    animDistance: totalDist * u,
-    moving: t >= startSec && t < endSec - 0.04 && totalDist > 0.05,
-  };
-}

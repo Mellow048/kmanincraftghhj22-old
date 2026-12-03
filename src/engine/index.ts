@@ -1,6 +1,5 @@
 export * from "./anim";
 export * from "./blocks";
-export * from "./blocking";
 export * from "./cam";
 export * from "./Camera";
 export * from "./Captions";
@@ -15,4 +14,3 @@ export * from "./props";
 export * from "./story";
 export * from "./textures";
 export * from "./types";
-export * from "./topic-compat";

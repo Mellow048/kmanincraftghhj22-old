@@ -944,7 +944,7 @@ def _cheer(rng, dur=1.3, **_):
     return norm(_walla(rng, dur, 30, 600.0, 3400.0) * shape[:, None])
 
 
-# ---- money, and numbers: the Stories topic
+# ---- money, and numbers: the Explainer topic
 def _coin_ping(rng, pitch=1.0, ring=0.22):
     """One small disc of metal struck: two partials that do not agree, and a tick of contact."""
     f = 2350.0 * pitch * rng.uniform(0.97, 1.03)
@@ -1087,55 +1087,6 @@ def _school_bell(rng, dur=0.9, **_):
         out[a : a + len(strike)] += strike[: n - a] * rng.uniform(0.85, 1.0)
         at += 1 / 24.0
     return edges(norm(out), 0.002, 0.2)
-
-
-# ---- the barber's tools (added for the recreation topic; nothing above was changed)
-@sfx("snip", "scissors closing once: two blades sliding, then the click. One for every cut", -9)
-def _snip(rng, pitch=1.0, **_):
-    n = n_of(0.11)
-    out = np.zeros(n)
-    m = n_of(0.05)
-    k = np.linspace(0, 1, m)
-    out[:m] += 0.5 * sweep(m, 3200.0 * pitch * (7800.0 / 3200.0) ** k, rng, 0.5) * k ** 1.5  # the blades sliding shut
-    click = partials(2900.0 * pitch * rng.uniform(0.96, 1.04), 0.05, [(1.0, 1.0, 0.012), (1.47, 0.8, 0.009), (2.31, 0.6, 0.007), (3.9, 0.4, 0.005)], attack=0.0004)
-    a = n_of(0.045)
-    out[a : a + len(click)] += click[: n - a]
-    c = n_of(0.012)
-    out[a : a + c] += 0.7 * noise(c, 2500, 9000, rng) * decay(c, 0.003)
-    return norm(out)
-
-
-@sfx("clippers", "electric hair clippers running: a hard little motor. It lasts `dur` seconds", -12)
-def _clippers(rng, dur=0.6, **_):
-    n = n_of(dur)
-    t = t_of(n)
-    f = 118.0 * (1 + 0.02 * np.sin(2 * np.pi * 5.0 * t))
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    y = np.sign(np.sin(ph)) * 0.5 + 0.4 * np.sin(2 * ph) + 0.3 * np.sin(5 * ph) + 0.25 * np.sin(9 * ph)
-    y = filt(y, 180, 5200, 2) + 0.12 * noise(n, 2000, 7000, rng)
-    return edges(norm(y), 0.03, 0.06)
-
-
-@sfx("rewind", "a tape run backwards: a squeal climbing fast with a flutter on it. It ENDS on its time, where the story starts again", -9, "end")
-def _rewind(rng, dur=0.9, **_):
-    n = n_of(dur)
-    t = t_of(n)
-    k = np.linspace(0, 1, n)
-    f = 420.0 * (2600.0 / 420.0) ** (k ** 1.4)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    flutter = 0.55 + 0.45 * np.sin(2 * np.pi * 23.0 * t) ** 2
-    y = (np.sin(ph) + 0.5 * np.sign(np.sin(ph * 1.5))) * flutter
-    y = 0.7 * filt(y, 400, 6500, 2) + 0.45 * sweep(n, 1200.0 * (6000.0 / 1200.0) ** k, rng, 0.6) * flutter
-    y *= 0.35 + 0.65 * k
-    stop = n_of(0.03)  # the tape stopping dead
-    y[-stop:] *= np.linspace(1, 0, stop)
-    return norm(y)
-
-
-@sfx("hair", "a lock of hair cut and falling: one soft, dry brush", -14)
-def _hair(rng, dur=0.16, **_):
-    n = n_of(dur)
-    return noise(n, 2600, 9000, rng, -2) * bell(n, 0.7)
 
 
 # ============================================================================= beds
@@ -1515,7 +1466,7 @@ def _mood_hope(seconds, rng):
     return s.buf
 
 
-@mood("explain", "facts, one after another: a steady light step, soft chords, and a two-note question that keeps being asked. The body of a story", 104, -1.0)
+@mood("explain", "facts, one after another: a steady light step, soft chords, and a two-note question that keeps being asked. The body of an explainer", 104, -1.0)
 def _mood_explain(seconds, rng):
     s = Seq(seconds, 104, rng)
     bars = [
@@ -1618,52 +1569,6 @@ def _mood_sad(seconds, rng):
     return s.buf
 
 
-@mood("party", "the party he is not at: four on the floor, a fat bass and three bright stabs. Loud, happy, a little stupid", 128)
-def _mood_party(seconds, rng):
-    s = Seq(seconds, 128, rng)
-    bars = [("A2", ("A4", "C5", "E5")), ("F2", ("A4", "C5", "F5")), ("C3", ("G4", "C5", "E5")), ("G2", ("G4", "B4", "D5"))]
-    hook = [("E5", 0), ("E5", 0.75), ("G5", 1.5), ("E5", 2.5), ("D5", 3), ("C5", 3.5)]
-    for b in range(s.bars):
-        root, triad = bars[b % 4]
-        for beat in range(4):
-            s.hit(kick(0.5, 58.0, 110.0, 0.12), b, beat)
-            s.hit(hat(rng, 0.34), b, beat + 0.5, 1.0, 0.3)
-            s.play(bass, root, b, beat + 0.5, 0.45, 0.5)
-        for beat in (1, 3):
-            s.hit(rim(rng, 0.4), b, beat, 1.0, -0.2)
-        for beat in (0, 1.5, 3):
-            for note in triad:
-                s.play(keys, note, b, beat, 0.4, 0.34, 0.25)
-        if b % 2 == 0:
-            for note, beat in hook:
-                s.play(glock, note, b, beat, 0.5, 0.3, -0.3)
-    return s.buf
-
-
-@mood("grind", "the work, night after night: a bass that does not stop, a clock of a woodblock, and a tune that climbs one step each bar. The montage", 138, -1.0)
-def _mood_grind(seconds, rng):
-    s = Seq(seconds, 138, rng)
-    bars = [("D3", ("D4", "F4", "A4"), "A4"), ("D3", ("D4", "F4", "A4"), "C5"), ("Bb2", ("D4", "F4", "Bb4"), "D5"), ("C3", ("E4", "G4", "C5"), "E5"),
-            ("D3", ("D4", "F4", "A4"), "F5"), ("D3", ("D4", "F4", "A4"), "G5"), ("Bb2", ("D4", "F4", "Bb4"), "A5"), ("C3", ("E4", "G4", "C5"), "C6")]
-    for b in range(s.bars):
-        p = s.progress(b)
-        root, triad, top = bars[b % 8]
-        for i in range(8):
-            s.play(bass, root, b, i * 0.5, 0.4, 0.42 + 0.1 * p)
-        for beat in range(4):
-            s.hit(kick(0.34 + 0.1 * p), b, beat)
-            s.hit(woodblock(0.24), b, beat + 0.5, 1.0, 0.35)
-        for i in range(8):
-            s.play(pizz, triad[i % 3], b, i * 0.5, 0.3, 0.34, -0.3 if i % 2 else 0.3)
-        s.play(marimba, top, b, 0, 1, 0.5 + 0.1 * p, -0.15)
-        s.play(marimba, top, b, 1.5, 0.5, 0.44 + 0.1 * p, -0.15)
-        s.play(marimba, top, b, 2.5, 1, 0.48 + 0.1 * p, -0.15)
-        s.play(strings, triad[0], b, 0, 4, 0.1 + 0.16 * p)
-        for i in range(8):
-            s.hit(shaker(rng, 0.16 if i % 2 == 0 else 0.3), b, i * 0.5, 1.0, -0.35)
-    return s.buf
-
-
 @mood("none", "no music. Silence is a sound too: use it for the second before the reveal", 60)
 def _mood_none(seconds, rng):
     return np.zeros((n_of(seconds), 2))
@@ -1690,89 +1595,42 @@ def decode_stereo(path: str):
     return np.frombuffer(raw.stdout, dtype="<f4").astype(float).reshape(-1, 2)
 
 
-def _normalized_loop(path: str, start_sec: float, length: int, v_level: float, music_gain: float):
-    """Decode stereo track, trim start_sec, normalize overall loudness against voice, and loop to `length`."""
-    y = decode_stereo(path)
-    start = min(max(0, n_of(start_sec)), max(0, len(y) - 1))
-    y = y[start:]
-    if len(y) < min(SR, length):
-        sys.exit(f"music.track: {path} is too short after trackFrom")
-    frames = rms_frames(heard(y[: min(len(y), SR * 60)]), 0.05)
-    lit = frames[frames > frames.max() * 0.05] if frames.max() > 0 else frames
-    level = math.sqrt(float(np.mean(lit ** 2))) if len(lit) else 1.0
-    if level > 0:
-        y = y * (v_level * db(music_gain) / level)
-    while len(y) < length:
-        y = np.concatenate([y, y])
-    return y[:length].copy()
-
-
-def _section_curve(sections, i_set: set[int], clock, total: int, hop: float = 0.02) -> np.ndarray:
-    """Smooth 0.5s crossfade envelope that is 0 outside `i_set` and db(gain) inside active sections."""
-    steps = int(total / SR / hop) + 2
-    curve = np.zeros(steps)
-    for i, part in enumerate(sections):
-        if i not in i_set or part["mood"] == "none":
-            continue
-        end = sections[i + 1]["t"] if i + 1 < len(sections) else clock.duration
-        a, b = int(part["t"] / hop), int(end / hop) + 1
-        curve[a:b] = db(float(part.get("gain", 0.0)))
-    width = max(1, int(0.5 / hop))
-    curve = np.convolve(np.pad(curve, width, mode="edge"), np.ones(width) / width, mode="same")[width:-width]
-    return np.interp(np.arange(total) / SR, (np.arange(steps) + 0.5) * hop, curve)
-
-
 def track_music(track: str, sheet, sections, clock, total: int, v_level: float, music_gain: float):
     """
-    Play recorded background track(s) (default `music.track`, plus optional per-section `track` overrides).
-    In single-track mode the track runs continuously against film time; in multi-track mode each contiguous
-    run of sections sharing a track starts cleanly at its section entrance and crossfades over 0.5s.
+    The music from a recorded file: `music.track` in the sound sheet. `music.trackFrom` is the second of
+    the file the film starts on. It loops if the film is longer. It is levelled like the written music
+    (`music.gain` dB against the voice), fades out with the film, and follows the sections: silence under
+    a "none" section, and each section's own `gain`, with half-second ramps between them.
     """
     path = os.path.join(ROOT, track)
     if not os.path.exists(path):
         sys.exit(f"music.track: no file at {track}")
-    has_per_section_track = any(part.get("track") for part in sections)
-    if not has_per_section_track:
-        y = _normalized_loop(path, float(sheet["music"].get("trackFrom", 0.0)), total, v_level, music_gain)
-        if sections:
-            active = {i for i, part in enumerate(sections) if part["mood"] != "none"}
-            y *= _section_curve(sections, active, clock, total)[:, None]
-        y[: n_of(0.05)] *= np.linspace(0.0, 1.0, n_of(0.05))[:, None]
-        out = n_of(0.8)
-        y[-out:] *= np.linspace(1.0, 0.0, out)[:, None] ** 1.5
-        return y
-
-    # Multi-track mode: group contiguous active sections using the same normalized track path (unless restarted).
-    runs: list[tuple[str, float, float, set[int]]] = []
-    cur_key = None
+    y = decode_stereo(path)
+    start = n_of(float(sheet["music"].get("trackFrom", 0.0)))
+    y = y[start:]
+    if len(y) < SR:
+        sys.exit(f"music.track: {track} is too short after trackFrom")
+    while len(y) < total:
+        y = np.concatenate([y, y])
+    y = y[:total].copy()
+    frames = rms_frames(heard(y), 0.05)
+    level = math.sqrt(float(np.mean(frames[frames > frames.max() * 0.05] ** 2))) if frames.max() > 0 else 1.0
+    y *= v_level * db(music_gain) / max(level, 1e-9)
+    # one gain per 20 ms, from the sections, then smoothed so a change is a ramp and not a click
+    hop = 0.02
+    steps = int(total / SR / hop) + 2
+    curve = np.ones(steps)
     for i, part in enumerate(sections):
-        if part["mood"] == "none":
-            cur_key = None
-            continue
-        sec_track = os.path.normpath(part.get("track") or track)
-        sec_from = part.get("trackFrom")
-        if cur_key == sec_track and sec_from is None and not part.get("restart"):
-            runs[-1][3].add(i)
-        else:
-            start_off = float(sec_from if sec_from is not None else sheet["music"].get("trackFrom", 0.0) if i == 0 else 0.0)
-            runs.append((sec_track, part["t"], start_off, {i}))
-            cur_key = sec_track
-
-    y_mix = np.zeros((total, 2))
-    fade_margin = 0.3
-    for sec_track, run_t, start_off, idx_set in runs:
-        sec_path = os.path.join(ROOT, sec_track)
-        if not os.path.exists(sec_path):
-            sys.exit(f"music.sections.track: no file at {sec_track}")
-        env = _section_curve(sections, idx_set, clock, total)
-        start_idx = max(0, n_of(run_t - fade_margin))
-        seg = _normalized_loop(sec_path, start_off, total - start_idx, v_level, music_gain)
-        y_mix[start_idx : start_idx + len(seg)] += seg * env[start_idx : start_idx + len(seg), None]
-
-    y_mix[: n_of(0.05)] *= np.linspace(0.0, 1.0, n_of(0.05))[:, None]
+        end = sections[i + 1]["t"] if i + 1 < len(sections) else clock.duration
+        a, b = int(part["t"] / hop), int(end / hop) + 1
+        curve[a:b] = 0.0 if part["mood"] == "none" else db(float(part.get("gain", 0.0)))
+    width = int(0.5 / hop)
+    curve = np.convolve(np.pad(curve, width, mode="edge"), np.ones(width) / width, mode="same")[width:-width]
+    y *= np.interp(np.arange(total) / SR, (np.arange(steps) + 0.5) * hop, curve)[:, None]
+    y[: n_of(0.05)] *= np.linspace(0.0, 1.0, n_of(0.05))[:, None]
     out = n_of(0.8)
-    y_mix[-out:] *= np.linspace(1.0, 0.0, out)[:, None] ** 1.5
-    return y_mix
+    y[-out:] *= np.linspace(1.0, 0.0, out)[:, None] ** 1.5
+    return y
 
 
 def decode(path: str):
@@ -1921,13 +1779,9 @@ def read_sheet(p: dict, clock: Clock) -> dict:
             problems.append(f'music: section "{b["from"]}" does not come after "{a["from"]}"')
     if sections and sections[0]["t"] > 0.01:
         problems.append(f'music: the first section must start on the first cue ("{clock.order[0]}"). Use mood "none" for silence.')
-    # One recorded track, named by the sheet (`music.track`, a path from the top of the repository),
-    # plus optional per-section `track` overrides for two-track mood switching (e.g. happy/sad).
+    # One recorded track, named by the sheet (`music.track`, a path from the top of the repository).
     if music.get("track") and not os.path.isfile(os.path.join(ROOT, music["track"])):
         problems.append(f'music.track: there is no "{music["track"]}". The path starts at the top of the repository')
-    for i, part in enumerate(sections):
-        if part.get("track") and not os.path.isfile(os.path.join(ROOT, part["track"])):
-            problems.append(f'music.sections[{i}].track: there is no "{part["track"]}". The path starts at the top of the repository')
     if music.get("file"):
         problems.append(f'music.file is not read. Name the track in "track": "music": {{ "track": "{music["file"]}", … }}')
 
@@ -1984,29 +1838,21 @@ def voice_levels(voice):
 
 def topic_music(p: dict, film: str, clock: Clock, sheet: dict) -> list[str]:
     """
-    A topic can name ONE track (`sound.music.file`) or a companion set (`extraFiles`, e.g. happy/sad tracks)
-    for all its films in topic.json. Returns what is wrong with this sheet by that rule. Films finished before
-    the rule are listed in `sound.music.madeBefore`, and keep the music they were approved with.
+    A topic can name ONE track for all its films (`sound.music.file` in its topic.json): the owner chose it.
+    Returns what is wrong with this sheet by that rule. Films finished before the rule are listed in
+    `sound.music.madeBefore`, and keep the music they were approved with.
     """
     rule = topic_sound(p["video"]).get("music") or {}
     want = rule.get("file")
     if not want or film in rule.get("madeBefore", []):
         return []
-    allowed = [os.path.normpath(x) for x in [want, *(rule.get("extraFiles") or [])] if x]
     fix = (
         f'In sound.json: "music": {{ "track": "{want}", "gain": {rule.get("gain", -16)}, "sections": [ … ] }}. '
         + (f"See {rule['guide']}. " if rule.get("guide") else "")
         + "(A film that was finished before the rule keeps its music: add its id to sound.music.madeBefore in the topic's topic.json.)"
     )
-    main_track = os.path.normpath(sheet["music"].get("track") or "")
-    if main_track not in allowed:
-        return [f"this topic's films play the owner's track ({', '.join(allowed)}), and this sheet does not. {fix}"]
-    for i, part in enumerate(sheet["sections"]):
-        if part["mood"] == "none":
-            continue
-        sec_track = os.path.normpath(part.get("track") or main_track)
-        if sec_track not in allowed:
-            return [f"music.sections[{i}] plays {sec_track}, which is not one of this topic's tracks ({', '.join(allowed)}). {fix}"]
+    if os.path.normpath(sheet["music"].get("track") or "") != os.path.normpath(want):
+        return [f"this topic's films play the owner's track, {want}, and this sheet does not. {fix}"]
     sections = sheet["sections"]
     ends = [part["t"] for part in sections[1:]] + [clock.duration]
     played = sum(end - part["t"] for part, end in zip(sections, ends) if part["mood"] != "none")
@@ -2056,9 +1902,9 @@ def render(film: str, clock: Clock, sheet: dict, vox: dict):
     else:
         music = reverb(music, 1.1, 0.16, 300, 6000, 3)[:total]
         music = filt(music, 60, 13000, 2)
-    music = tilt_eq(music, 2200.0, -1.5, 0.9)  # a pocket where the voice lives
+    music = tilt_eq(music, 2200.0, -3.0, 0.9)  # a pocket where the voice lives
     # The music steps back a little while the voice is speaking, and comes up in a real pause.
-    duck = float(sheet["music"].get("duck", 1.2))
+    duck = float(sheet["music"].get("duck", 2.0))
     smooth = np.convolve(speaking.astype(float), np.ones(35) / 35, mode="same")
     curve = np.interp(np.arange(total) / SR, (np.arange(len(smooth)) + 0.5) * 0.02, smooth)
     music = music * db(-duck * curve)[:, None]
@@ -2315,10 +2161,9 @@ def stale(p: dict) -> list[str]:
     for name, path, fn in (("timing.json", p["timing"], text_hash), ("sound.json", p["sheet"], text_hash), ("narration.mp3", p["voice"], file_hash)):
         if lock.get("built_from", {}).get(name) != fn(path):
             changed.append(f"{name} changed after the mix was built")
-    tracks_to_check = list(lock.get("music_files") or ([lock["music_file"]] if lock.get("music_file") else []))
-    for track in tracks_to_check:
-        if track and (not os.path.isfile(os.path.join(ROOT, track["path"])) or track.get("sha1") != file_hash(os.path.join(ROOT, track["path"]))):
-            changed.append(f"{track['path']} (the music) changed after the mix was built")
+    track = lock.get("music_file")
+    if track and (not os.path.isfile(os.path.join(ROOT, track["path"])) or track.get("sha1") != file_hash(os.path.join(ROOT, track["path"]))):
+        changed.append(f"{track['path']} (the music) changed after the mix was built")
     if not os.path.exists(p["mix"]):
         changed.append("mix.mp3 is missing")
     elif lock.get("mix_sha1") != file_hash(p["mix"]):
@@ -2360,10 +2205,6 @@ def build(film: str, stems: bool, check_only: bool = False) -> int:
                 break
             ceiling -= peak - TRUE_PEAK_DB + 0.1
         fails = report(film, m, placed, lufs, peak, lift, gain)
-        used_tracks = []
-        for candidate in [sheet["music"].get("track"), *(s.get("track") for s in sheet["sections"] if s.get("mood") != "none")]:
-            if candidate and candidate not in used_tracks:
-                used_tracks.append(candidate)
         lock = {
             "tool": f"scripts/sound.py v{VERSION}",
             "film": film,
@@ -2371,9 +2212,8 @@ def build(film: str, stems: bool, check_only: bool = False) -> int:
             "seconds": round(clock.duration, 4),
             "built_from": {"timing.json": text_hash(p["timing"]), "sound.json": text_hash(p["sheet"]), "narration.mp3": file_hash(p["voice"])},
             "mix_sha1": file_hash(p["mix"]),
-            "music_sections": [{"from": s["from"], "mood": s["mood"], "at": round(s["t"], 2), **({"track": s["track"]} if s.get("track") else {})} for s in sheet["sections"]],
+            "music_sections": [{"from": s["from"], "mood": s["mood"], "at": round(s["t"], 2)} for s in sheet["sections"]],
             **({"music_file": {"path": sheet["music"]["track"], "sha1": file_hash(os.path.join(ROOT, sheet["music"]["track"]))}} if sheet["music"].get("track") else {}),
-            **({"music_files": [{"path": tp, "sha1": file_hash(os.path.join(ROOT, tp))} for tp in used_tracks]} if len(used_tracks) > 1 else {}),
             "beds": len(sheet["beds"]),
             "measured": {**m, "lufs": lufs, "truePeakDb": peak, "limiterMaxDb": round(abs(to_db(float(gain.min()))), 1)},
             "failures": fails,
@@ -2460,27 +2300,12 @@ def draft(film: str, force: bool) -> int:
             beds.append(run)
 
     effects, last_scene = [], None
-    cycle = ["pop", "plink", "swish", "whoosh", "chime"]
-    for idx, cue_id in enumerate(clock.order):
+    for cue_id in clock.order:
         scene = cue_id.split(".")[0]
         if last_scene is not None and scene != last_scene:
             effects.append({"cue": cue_id, "sfx": "whoosh", "why": f"scene {scene} starts: a new place or a new time"})
-        elif idx < len(clock.order) - 1:
-            effects.append({"cue": cue_id, "sfx": cycle[idx % len(cycle)], "why": "keep beat-level audio energy alive"})
         last_scene = scene
-    effects.append({"cue": clock.order[-1], "sfx": "ding", "why": "final payoff / subscribe line"})
-    # Ensure drafted sheet comfortably clears topic minSfxPerMinute without buried trims
-    min_rate = float(rules.get("minSfxPerMinute", 40))
-    need = int(round((clock.duration / 60.0) * min_rate * 1.15)) + 2
-    if len(effects) < need:
-        for idx, cue_id in enumerate(clock.order):
-            if len(effects) >= need:
-                break
-            cue = clock.cues[cue_id]
-            cwords = [w["w"] for w in clock.words if cue["start"] - 0.05 <= w["s"] < cue["end"]]
-            if len(cwords) >= 3:
-                mid_word = cwords[len(cwords) // 2]
-                effects.append({"cue": cue_id, "word": mid_word, "sfx": cycle[(idx + 2) % len(cycle)], "why": "mid-shot accent"})
+    effects.append({"cue": clock.order[-1], "sfx": "ding", "why": "the subscribe line"})
 
     own = rules.get("music") or {}
     first = rules.get("moodDefault", "town") if rules.get("moodDefault", "town") in MOODS else "town"
@@ -2488,7 +2313,7 @@ def draft(film: str, force: bool) -> int:
     if own.get("file") and film not in own.get("madeBefore", []):
         # The topic has ONE track for all its films: the owner chose it. The sections still say where the story turns:
         # a "none" section is silence, and a section's `gain` lifts or lowers the track.
-        music = {"track": own["file"], "gain": own.get("gain", -13), **({"trackFrom": 2.5} if "up_happy" in own["file"] else {}), "sections": music["sections"]}
+        music = {"track": own["file"], "gain": own.get("gain", -16), "sections": music["sections"]}
     sheet = {
         "film": film,
         "README": f"The sound sheet. {guide} Times are cues and words, never seconds. Then: python3 scripts/sound.py build {film}",
